@@ -1,0 +1,10 @@
+{
+ "name":"Cube Academy · Fridrich reducido",
+ "short_name":"Cube Academy",
+ "lang":"es-MX",
+ "start_url":"./index.html",
+ "display":"standalone",
+ "background_color":"#f5f7fc",
+ "theme_color":"#3459eb",
+ "icons":[{"src":"cube.svg","type":"image/svg+xml","sizes":"any","purpose":"any"}]
+}

@@ -1,0 +1,140 @@
+/* Consulta visual */
+#guia{max-width:1140px;margin:auto}
+#guia .titleline{display:block;margin-bottom:14px}
+#cases .tiles{gap:15px}
+#cases .case{padding:20px 12px 18px;gap:6px;transition:border-color .15s,box-shadow .15s,transform .15s}
+#cases .case:hover{transform:translateY(-2px);box-shadow:0 8px 21px #284e9e10}
+#cases .picture{height:128px;margin-bottom:6px}
+#cases .case strong{font-size:16px}
+#cases .case small{font-size:13.5px;max-width:280px}
+#cases .case.inProgress{border-color:var(--blue)}
+#cases .grouphead{margin-top:23px}
+#cases .groupnote{margin-bottom:16px}
+#cases:is([data-stage="0"],[data-stage="3"]) .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cases[data-stage="3"] .tiles:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cases[data-stage="2"] .tiles:last-child{grid-template-columns:repeat(4,minmax(0,1fr))}
+#prep{margin-top:10px;padding:0;background:none;border:none}
+#prep button,.familyBack{color:var(--blue);background:#e8eeff;font-size:14px}
+.guideFooter{display:flex;justify-content:end;padding-top:20px}
+.otherSlot{margin-top:20px}
+.otherSlot summary{font-size:14px}
+body:has(dialog[open]){overflow:hidden}
+#detail{position:fixed;inset:0;margin:auto;width:min(95vw,490px);height:fit-content;padding:0;box-shadow:0 16px 60px #142e6140;max-height:94dvh;overscroll-behavior:contain}
+#detail .instruction{border:0;box-shadow:none;border-radius:0;padding:10px 24px 22px}
+.panelbar{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;border-bottom:1px solid var(--edge)}
+#compare{display:inline-flex;justify-content:start;color:var(--blue);font-size:14px;padding:7px 9px;margin:0;width:auto}
+#closeCase{font-size:22px;padding:5px 12px}
+#detail #figure{height:clamp(140px,24vh,216px)}
+#detail #figure svg{height:clamp(105px,19vh,178px)}
+#detail .audio{overflow:visible}
+#detail .audio input{min-width:80px}
+#detail #caseTitle{font-size:22px}
+#detail #look{margin-bottom:12px}
+#detail .audio a{padding-right:2px}
+#detail .row{flex-wrap:wrap}
+#detail #hint{margin:9px 0}
+#detail #counter{font-size:13px}
+
+/* Práctica con el cubo físico */
+.course{padding:28px}
+.course .track{margin:13px 0 25px;height:6px}
+#courseProgress{border-radius:10px}
+.courseBody{display:grid;grid-template-columns:1fr 1.12fr;align-items:stretch;gap:30px}
+.preview{background:radial-gradient(ellipse,#fff8,#e8efff70),radial-gradient(#c5d2ea 1px,transparent 1px) center / 16px 16px,#f0f5ff;display:grid;align-content:center;justify-items:center;gap:22px;border:1px solid #e5ebfb;border-radius:17px;min-height:345px;padding:28px 12px}
+#practicePattern{width:94%}
+.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+.face{text-align:center;max-width:105px;margin:auto;width:100%}
+.face>div{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#c2cee4;padding:4px;border-radius:9px}
+.face.marked>div{background:#1b3170;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.face.marked small{color:var(--blue);font-weight:700}
+.face i{aspect-ratio:1;border-radius:4px;box-shadow:inset 0 -2px 2px #1e337614}
+.face small{display:block;margin-top:9px;font-size:12px;font-weight:600}
+#viewLabel{font-size:13px;color:#435778}
+.lessonBody{display:flex;flex-direction:column;min-width:0}
+#practiceTitle{font-size:25px;letter-spacing:-.65px}
+#hold{font-size:13px;display:flex;align-items:center;gap:7px;color:#40526e;font-weight:600;margin-top:12px}
+#hold i{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px #122b4d12}
+#hold i+i{margin-left:10px}
+#directions{margin:14px 0 18px}
+#practiceMoves{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:21px}
+#practiceMoves button{font:600 16px Consolas,monospace;min-width:37px;height:37px;padding:5px 7px;background:#f4f7fc;border:1px solid #e0e7f2;border-radius:8px}
+#practiceMoves .active{background:var(--blue);color:white;border-color:var(--blue)}
+#practiceMoves .made{background:#e2f9f1;color:#157454}
+#practiceMoves button:hover{border-color:var(--blue)}
+#practiceHint{font-size:14px;display:flex;align-items:center;gap:12px;line-height:1.4;padding:13px 14px;background:#eef3ff;color:#2142b2;border-radius:13px;margin-bottom:22px}
+#practiceHint strong{font-size:25px}
+#practiceHint small{display:block;margin-top:2px}
+#moveDone{margin-left:auto;padding:8px;gap:3px}
+.courseBtns{margin-top:auto}
+.practiceNote{text-align:center;font-size:14px;margin:16px auto}
+
+/* Cronómetro e historial */
+#reloj{max-width:900px}
+#timerButtons{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#reloj .timer{padding:22px 32px}
+#scramble{margin:9px auto 26px;max-width:none;font-size:21px;letter-spacing:.55px}
+#phase{color:var(--sub);border-top:1px solid var(--edge);padding-top:24px}
+#reloj[data-phase="inspect"] :is(#time,#phase){color:#b26806}
+#reloj[data-phase="solve"] #phase,#reloj[data-phase="finished"] #phase{color:#067852}
+#time{margin:5px 0 20px;line-height:1.2}
+#timerNote{font-size:14px;margin:16px 0 0}
+#records{margin-top:20px;padding:22px 30px;position:relative}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+#metrics>div{background:#f5f7fc;border-radius:12px;padding:14px 18px}
+#metrics b{font-size:23px;margin-top:4px;display:block;letter-spacing:-.65px;font-variant-numeric:tabular-nums}
+#metrics>div:nth-child(2){background:#eaf1ff;color:#274bdd}
+#attempts{color:var(--sub);font-size:13px}
+#timeLog{color:var(--sub);font-size:14px;max-height:400px;overflow:auto}
+.result{display:grid;grid-template-columns:60px 1fr 2fr 1fr auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--edge)}
+.result b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result button{grid-column:5;grid-row:1}
+.result details{grid-column:4;grid-row:1}
+.result details[open]{grid-column:1/-1;grid-row:2}
+.result p{margin-bottom:3px}
+.result button,#cancelTime{color:#ae3b48}
+#undoBar{padding:7px 12px;border-radius:11px;color:#fff;background:#283d67;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;margin-top:10px}
+#undoBar button{color:white;text-decoration:underline}
+#undoBar button:hover{color:var(--ink)}
+@media(max-width:940px){
+ #cases:is([data-stage="0"],[data-stage="3"]) .tiles,#cases[data-stage="2"] .tiles:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .course{padding:20px}.courseBody{gap:20px}
+ #practiceMoves{gap:5px}#practiceMoves button{min-width:32px;height:33px}
+ .preview{padding:18px 7px}.net{gap:12px}
+ .face small{font-size:11px}
+}
+@media(max-width:760px){
+ #cases .tiles,#cases:is([data-stage="0"],[data-stage="3"]) .tiles,#cases[data-stage="2"] .tiles:last-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #cases .picture{height:102px}
+ #cases .case{padding:14px 7px}
+ #cases .case strong{font-size:14px}
+ #cases .case small{font-size:12px}
+ #detail .instruction{padding:8px 16px 15px}
+ #advance{margin-top:0}
+ #practica .heading{align-items:center}
+ #practica .heading h1{font-size:21px}
+ #redo{padding:8px;font-size:12px;gap:4px}
+ .course{padding:16px}.courseBody{display:flex;flex-direction:column;gap:15px}
+ .preview{min-height:0;gap:11px;padding:13px 7px}
+ .face{max-width:74px}
+ .face>div{gap:2px;padding:3px;border-radius:6px}
+ .face small{font-size:10px;margin-top:6px}
+ .net{gap:8px;max-width:310px;margin:auto}
+ #practiceTitle{font-size:20px}#directions{font-size:14px;margin:10px 0 12px}
+ #practiceMoves{margin-bottom:13px}
+ #practiceHint{gap:8px;padding:10px;font-size:13px;margin-bottom:13px}
+ #moveDone{font-size:13px;padding:6px}
+ .course .track{margin:10px 0 15px}
+ #courseStatus{font-size:13px}#courseCount{font-size:12px;white-space:nowrap}
+ #records,#reloj .timer{padding:16px}
+ #scramble{font-size:17px;margin-bottom:16px}
+ #scrambleLabel,#shuffle{font-size:13px}
+ #shuffle{padding:6px 0}
+ #timerButtons{gap:9px}#timerButtons button{font-size:13px;min-width:0;padding:11px}
+ #time{font-size:clamp(48px,14vw,84px)}
+ #metrics{gap:7px}#metrics>div{padding:11px 7px}
+ #metrics b{font-size:clamp(15px,4.6vw,21px)}#metrics small{font-size:11px}
+ .result{grid-template-columns:35px 1fr auto;gap:4px}
+ .result small{grid-column:2;grid-row:2;font-size:11px}
+ .result details,.result details[open]{grid-row:3;grid-column:2/-1}
+ .result button{grid-column:3;padding:5px}
+}

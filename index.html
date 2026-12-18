@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3559ed">
+<title>Cube Academy · Fridrich reducido</title>
+<link rel="icon" href="cube.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="physical.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="#guia"><img src="cube.svg" alt="">Cube<span>Academy</span></a>
+ <nav><button data-page="guia"><i data-i="book"></i>Guía</button><button data-page="practica"><i data-i="target"></i>Práctica</button><button data-page="reloj"><i data-i="timer"></i>Cronómetro</button></nav>
+ <button class="outline" id="notation"><i data-i="notation"></i>Notación</button>
+</div></header>
+<main>
+<section id="guia">
+ <div id="stages" aria-label="Etapas de la resolución"></div>
+ <div class="titleline"><h1 id="title"></h1><p id="intro"></p></div>
+ <div id="prep"></div>
+ <div id="cases"></div>
+ <div class="guideFooter"><button id="advance" class="outline"></button></div>
+ <dialog id="detail" aria-labelledby="caseTitle"><div class="panelbar"><button id="compare"><i data-i="left"></i>Volver a los casos</button><button id="closeCase" aria-label="Cerrar caso">×</button></div><div class="card instruction">
+    <div class="row"><span class="eyebrow" id="caseNo"></span><button class="outline" id="done"></button></div>
+    <h2 id="caseTitle"></h2>
+    <div class="caseLayout">
+    <div class="demo" id="guideDemo"></div>
+    <div class="caseInfo">
+    <div class="recognition"><div id="figure"></div><p id="look"></p></div>
+    <div class="row algTitle"><strong>Secuencia</strong><small id="counter"></small></div>
+    <div id="alg"></div>
+    <div id="hint" aria-live="polite"></div>
+    <div class="actionline">
+     <button class="outline" id="restart" aria-label="Volver al inicio" title="Volver al inicio"><i data-i="restart"></i></button>
+     <button class="outline" id="prev"><i data-i="left"></i>Atrás</button>
+     <button class="primary" id="next"></button>
+    </div>
+    
+    <details><summary>Consejo y video del tutorial</summary><p id="tip"></p><div class="card row"><span id="stamp"></span> <a target="_blank" rel="noopener noreferrer" id="video"><i data-i="external"></i>Ver video</a>
+  </div>
+  </details></div></div></div></dialog>
+</section>
+<section id="practica" hidden>
+ <div class="row heading"><div><div class="eyebrow" id="round"></div><h1>Resolución guiada</h1></div><button class="outline" id="redo"><i data-i="restart"></i>Reiniciar</button></div>
+ <div class="card course">
+  <div class="row"><b id="courseStatus"></b><small id="courseCount"></small></div>
+  <div class="track"><div id="courseProgress"></div></div>
+  <div class="courseBody">
+   <div class="demo" id="courseDemo"></div>
+   <div class="lessonBody">
+    <h2 id="practiceTitle"></h2>
+    <div id="hold"></div>
+    <p id="directions"></p>
+    <div id="practiceMoves"></div>
+    <div id="practiceHint" aria-live="polite"></div>
+    <div class="row courseBtns"><button id="prior" class="outline">Atrás</button><button id="confirmStep" class="primary"></button></div>
+   </div>
+  </div>
+ </div>
+ <p class="practiceNote" id="practiceNote"></p>
+</section>
+<section id="reloj" hidden>
+ <div class="card timer">
+  <div class="row"><b id="scrambleLabel">Mezcla de práctica</b><button id="shuffle"><i data-i="restart"></i>Nueva mezcla</button></div>
+  <div id="scramble"></div>
+  <div class="eyebrow" id="phase" aria-live="polite"></div>
+  <div id="time">0.00</div>
+  <div id="timerButtons"><button id="go" class="primary"></button><button id="cancelTime" class="outline" hidden></button></div>
+  <p id="timerNote"></p>
+ </div>
+ <div class="card" id="records">
+  <div class="row"><h2>Historial de tiempos</h2><span id="attempts"></span></div>
+  <div id="metrics"></div>
+  <div id="timeLog"></div>
+  <div id="undoBar" role="status" hidden>Tiempo eliminado <button id="undoDelete">Deshacer</button></div>
+ </div>
+</section>
+</main>
+<dialog id="notationHelp"><div class="row"><h2>Notación de los giros</h2><button id="close" aria-label="Cerrar">×</button></div>
+<p>Mantén el centro amarillo arriba y el blanco abajo. Una vez que tu caso coincida con el dibujo, conserva el frente durante la secuencia. Cada sentido de giro se lee mirando directamente la cara indicada.</p>
+<div id="letters"></div><p><b>R</b> indica 90° en sentido horario. <b>R′</b> indica 90° en sentido antihorario. <b>R2</b> indica 180°. M mueve solo la capa central vertical en el sentido de L, hacia abajo por el frente.</p>
+<p>Una arista tiene dos colores. Una esquina tiene tres. Los cuadros grises pueden ser de cualquier color. Las franjas que rodean la vista superior son las filas de los lados.</p>
+<p>Observa la capa resaltada. Haz ese giro en tu cubo y pulsa «Hecho» para ver el siguiente. Puedes repetir la demostración sin cambiar tu progreso. Usa ← y → para retroceder y avanzar. Si retrocedes, deshaz también el giro en tu cubo.</p>
+<p>Las explicaciones de Cuby se abren por tema. Algunos ejemplos y secuencias son variantes de práctica.</p></dialog>
+<script src="cube.js"></script><script src="lessons.js"></script><script src="cases.js"></script><script src="diagrams.js"></script>
+<dialog id="resetCourse"><h2>¿Reiniciar la práctica?</h2><p>Volverás al inicio de esta mezcla. Necesitas el cubo resuelto para prepararla otra vez.</p><div class="row"><button id="keepPractice">Continuar</button><button id="startOver" class="primary">Reiniciar</button></div></dialog>
+<script src="practice.js"></script><script src="viewer.js"></script><script src="demo.js"></script><script src="app.js"></script><script src="timer.js"></script>
+</body></html>
