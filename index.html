@@ -4,20 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3559ed">
-<title>Cube Academy · Fridrich reducido</title>
+<title>Cube Academy · Aprende a resolver el cubo 3×3</title>
 <link rel="icon" href="cube.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="physical.css">
 <link rel="stylesheet" href="demo.css?v=5">
+<link rel="stylesheet" href="levels.css">
 </head>
 <body>
 <header><div class="bar">
- <a class="brand" href="#guia"><img src="cube.svg" alt="">Cube<span>Academy</span></a>
- <nav><button data-page="guia"><i data-i="book"></i>Guía</button><button data-page="practica"><i data-i="target"></i>Práctica</button><button data-page="reloj"><i data-i="timer"></i>Cronómetro</button></nav>
- <button class="outline" id="notation"><i data-i="notation"></i>Notación</button>
+ <a class="brand" href="#inicio"><img src="cube.svg" alt="">Cube<span>Academy</span></a>
+ <nav hidden><button data-page="guia"><i data-i="book"></i>Guía</button><button data-page="practica"><i data-i="target"></i>Práctica</button><button data-page="reloj"><i data-i="timer"></i>Cronómetro</button></nav>
+ <div id="levelActions" hidden><button id="notation" class="outline"><i data-i="notation"></i>Notación</button><a href="#inicio" class="outline"><i data-i="layers"></i>Cambiar nivel</a></div>
 </div></header>
 <main>
-<section id="guia">
+<section id="inicio">
+ <div class="levelIntro"><span class="eyebrow">CUBO 3×3</span><h1>Elige tu nivel</h1>
+ <p>Empieza con tu primer cubo o aprende a resolverlo en menos movimientos.</p></div>
+ <div class="levelGrid">
+  <a class="levelCard" href="#principiantes">
+   <div class="cover"><canvas id="firstCube" aria-hidden="true"></canvas></div>
+   <div class="levelText"><span class="eyebrow">Método por capas</span><h2>Principiantes</h2>
+   <p>Conoce las piezas y resuelve el cubo paso a paso. Practica cada giro a tu ritmo con ayuda del cubo 3D.</p>
+   <strong><span id="basicStart">Empezar desde cero</span><i data-i="right"></i></strong></div>
+  </a>
+  <a class="levelCard" href="#avanzado">
+   <div class="cover"><canvas id="speedCube" aria-hidden="true"></canvas></div>
+   <div class="levelText"><span class="eyebrow">Fridrich reducido</span><h2>Avanzado</h2>
+   <p>Resuelve las dos primeras capas por parejas, reconoce los casos de OLL y PLL y mide tus tiempos.</p>
+   <strong>Ir a Fridrich reducido<i data-i="right"></i></strong></div>
+  </a>
+ </div>
+</section>
+<section id="principiantes" hidden>
+ <aside id="basicRail">
+  <div class="row"><span class="eyebrow">Principiantes</span><small id="basicCount"></small></div>
+  <progress id="basicProgress" max="8" value="0" aria-label="Lecciones completadas"></progress>
+  <div id="basicList"></div><select id="basicSelect" aria-label="Elige una lección"></select>
+ </aside>
+ <div class="lesson">
+  <div class="lessonHeading"><h1 id="basicTitle"></h1><a id="basicVideo" target="_blank" rel="noopener noreferrer"></a></div>
+  <p id="basicGoal"></p>
+  <div class="basicCard">
+   <div id="basicTeach"></div>
+   <div id="drill">
+    <div id="basicCases" aria-label="Ejemplos"></div>
+    <p id="basicMatch"></p>
+    <div class="workbench">
+     <div id="basicDemo" class="demo"></div>
+     <div class="directions">
+      <div id="basicStatus" aria-live="polite"></div>
+      <div class="basicButtons"><button class="outline" id="basicPrev"></button><button class="primary" id="basicNext"></button></div>
+      <div id="basicTools"><button id="basicReset"></button><button id="basicPractice"></button></div>
+     </div>
+    </div>
+   </div>
+   <div id="basicCheck"></div>
+   <div class="row basicEnd"><button id="basicBack"></button><button id="basicFinish" class="primary"></button></div>
+  </div>
+ </div>
+</section>
+<section id="guia" hidden>
  <div id="stages" aria-label="Etapas de la resolución"></div>
  <div class="titleline"><h1 id="title"></h1><p id="intro"></p></div>
  <div id="prep"></div>
@@ -87,5 +134,5 @@
 <p>Las explicaciones de Cuby se abren por tema. Algunos ejemplos y secuencias son variantes de práctica.</p></dialog>
 <script src="cube.js"></script><script src="lessons.js"></script><script src="cases.js"></script><script src="diagrams.js"></script>
 <dialog id="resetCourse"><h2>¿Reiniciar la práctica?</h2><p>Volverás al inicio de esta mezcla. Necesitas el cubo resuelto para prepararla otra vez.</p><div class="row"><button id="keepPractice">Continuar</button><button id="startOver" class="primary">Reiniciar</button></div></dialog>
-<script src="practice.js"></script><script src="viewer.js"></script><script src="demo.js"></script><script src="app.js"></script><script src="timer.js"></script>
+<script src="practice.js"></script><script src="viewer.js"></script><script src="demo.js"></script><script src="app.js"></script><script src="beginner.js"></script><script src="timer.js?v=6"></script>
 </body></html>

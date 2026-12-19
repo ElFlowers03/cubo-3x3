@@ -112,10 +112,22 @@ const Timer=(()=>{
 
 function switchPage(name){
  if(page==='reloj'&&Timer.active()&&name!=='reloj'){
-  if(!confirm('Si sales, se cancelará el intento actual. ¿Salir del cronómetro?'))return
+  if(!confirm('Si sales, se cancelará el intento actual. ¿Salir del cronómetro?')){
+   history.replaceState(null,'','#reloj')
+   return
+  }
   Timer.cancel()
  }
+ if($('detail').open)$('detail').close()
  page=name
+ const advanced=['guia','practica','reloj'].includes(name)
+ document.querySelector('nav').hidden=!advanced
+ $('notation').hidden=!advanced
+ $('levelActions').hidden=name==='inicio'
+ $('inicio').hidden=name!=='inicio'
+ $('principiantes').hidden=name!=='principiantes'
+ document.body.dataset.level=advanced?'avanzado':name
+ Beginner.enter(name)
  for(const b of document.querySelectorAll('nav button')){
   const selected=b.dataset.page===page
   $(b.dataset.page).hidden=!selected;b.classList.toggle('active',selected)
@@ -124,8 +136,12 @@ function switchPage(name){
  else courseDemo.stop()
  window.scrollTo(0,0)
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchPage(b.dataset.page))
-document.querySelector('.brand').onclick=e=>{e.preventDefault();switchPage('guia')}
+function route(){
+ const hash=location.hash.slice(1)
+ switchPage(hash==='avanzado'?'guia':['guia','practica','reloj','principiantes'].includes(hash)?hash:'inicio')
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.page==='guia'?'avanzado':b.dataset.page})
+window.addEventListener('hashchange',route)
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches?.('input,select,textarea'))return
  if(document.querySelector('dialog[open]')&&!$('detail').open)return
@@ -137,8 +153,12 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
  const back=e.key==='ArrowLeft'
+ if(page==='principiantes'&&!$('drill').hidden){
+  e.preventDefault();if(!e.repeat)$(back?'basicPrev':'basicNext').click()
+  return
+ }
  const id=$('detail').open?(back?'prev':'next'):page==='practica'?(back?'prior':$('moveDone')?'moveDone':'confirmStep'):null
  if(id){e.preventDefault();if(!e.repeat)$(id).click()}
 })
-changeStage(stage);switchPage('guia')
+changeStage(stage);route()
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})

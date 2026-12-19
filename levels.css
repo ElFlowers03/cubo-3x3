@@ -1,0 +1,120 @@
+#levelActions,.lessonHeading,.basicButtons,#basicTools,#basicCases{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#levelActions i,.levelText i{display:flex}
+#inicio{max-width:920px;margin:clamp(10px,5vh,64px) auto}
+.levelIntro{text-align:center;margin-bottom:clamp(20px,4vh,38px)}
+.levelIntro h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.045em;line-height:1.15;margin:8px 0 12px}
+.levelIntro p,.levelText p,#basicGoal,.directions p,#basicMatch,#basicCheck p,#pieceQuiz p,.introNote{color:var(--sub);line-height:1.55}
+.levelIntro p,#basicGoal{font-size:16px}
+.levelGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+a.levelCard,.basicCard,#basicRail{border-radius:22px;background:white;border:1px solid var(--edge);box-shadow:0 7px 24px #172c5c08;overflow:hidden}
+a.levelCard{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;font-weight:400;transition:border-color .2s,box-shadow .2s}
+#inicio a.levelCard:hover{background:white;border-color:#93aafa;box-shadow:0 12px 32px #162c6312;color:inherit}
+.cover{position:relative;background:radial-gradient(ellipse,#f2f6ff,transparent 73%),radial-gradient(#bdccf4 1px,transparent 1.4px) center / 18px 18px,#e1eaff}
+.levelCard+ .levelCard .cover{background:radial-gradient(ellipse,#eefffc,transparent 73%),radial-gradient(#aad8d1 1px,transparent 1.4px) center / 18px 18px,#d6f5ef}
+.cover canvas{position:relative;display:block;pointer-events:none;touch-action:auto;width:100%;height:clamp(180px,27vh,260px);filter:drop-shadow(0 9px 7px #1e37522a)}
+.levelText{display:flex;flex-direction:column;flex:1;padding:26px 30px 28px;align-items:start}
+.levelText h2{font-size:28px;letter-spacing:-1px;margin:6px 0 10px}
+.levelText p{margin-bottom:24px}
+.levelText strong{display:flex;justify-content:space-between;align-items:center;width:100%;gap:4px;color:var(--blue);margin-top:auto}
+.levelCard+ .levelCard :is(.eyebrow,strong){color:#067462}
+#principiantes{display:grid;grid-template-columns:252px minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,42px)}
+#basicRail{padding:20px 12px}
+#basicRail .row{margin:0 9px}
+#basicRail small{font-weight:600;color:var(--sub)}
+#basicProgress{display:block;appearance:none;width:calc(100% - 18px);margin:12px 9px 18px;height:6px;border:none;background:var(--pale);accent-color:var(--blue);border-radius:5px;overflow:hidden}
+#basicProgress::-webkit-progress-bar{background:var(--pale)}
+#basicProgress::-webkit-progress-value{background:var(--blue)}
+#basicList button{width:100%;text-align:left;justify-content:start;padding:11px 8px;font-size:14px;color:var(--sub)}
+#basicList button span{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:#f1f4fb}
+#basicList button svg{width:18px}
+#basicList button[aria-current],#basicCases button[aria-pressed=true]{color:#284acc;background:var(--pale)}
+#basicList button[aria-current] span{background:var(--blue);color:white}
+#basicSelect{display:none}
+.lesson{min-width:0}
+.lessonHeading{justify-content:space-between}
+.lessonHeading h1{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.035em}
+#basicVideo{color:var(--blue);font-size:14px;padding:6px 0;gap:6px}
+#basicVideo svg{width:16px}
+#basicGoal{margin:6px 0 18px}
+.basicCard{padding:clamp(16px,2.3vw,30px)}
+#basicTeach ol{list-style:none;counter-reset:steps;padding:0;margin:0;display:grid;gap:13px;line-height:1.55}
+#basicTeach li{position:relative;padding-left:36px;counter-increment:steps}
+#basicTeach li:before{content:counter(steps);position:absolute;left:0;top:0;border-radius:8px;padding:3px;width:19px;font-size:13px;font-weight:700;text-align:center;color:#3051d4;background:#edf2ff}
+#pieceQuiz{display:flex;gap:26px;align-items:center;background:#f4f7fc;padding:20px;margin:22px 0;border-radius:16px}
+#pieceQuiz p{margin:5px 0}
+#redoQuiz,#basicTools button{padding:6px 0;color:var(--blue);font-size:14px}
+.miniFace{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:166px;flex:none;background:var(--ink);border-radius:13px;padding:6px}
+.miniFace button{padding:0;aspect-ratio:1;border-radius:7px}
+.miniFace button:hover,.miniFace button:focus-visible{box-shadow:inset 0 0 0 4px #12204170}
+.miniFace button svg{color:var(--ink);background:white;border-radius:50%}
+#drill{border-top:1px solid var(--edge);margin-top:20px;padding-top:18px}
+#basicCases button{padding:9px 11px;border:1px solid var(--edge);font-size:14px}
+#basicCases button[aria-pressed=true]{border-color:#8ca4fa}
+#basicMatch{margin:13px 0 16px}
+.workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,2.2vw,30px)}
+#basicDemo{width:100%}
+#basicDemo canvas{height:clamp(200px,29vh,277px)}
+#basicStatus h3{font-size:clamp(18px,1.6vw,22px);line-height:1.3;margin:9px 0}
+.basicButtons{margin-top:18px}
+.basicButtons button{flex:auto;min-height:46px}
+#basicTools{margin-top:12px;justify-content:space-between}
+#basicCheck{margin-top:22px;border-top:1px solid var(--edge);padding-top:20px}
+#basicCheck div{display:flex;align-items:flex-start;gap:10px;color:#08745c;background:#effaf6;border-radius:11px;padding:13px}
+#basicCheck div p{color:#224e46}
+#basicCheck strong{display:block;margin-bottom:3px}
+#basicCheck details{padding:14px 4px 0}
+#basicCheck summary{cursor:pointer;font-weight:600;color:var(--blue)}
+#basicCheck details p{margin-top:9px}
+.basicEnd{margin-top:18px;flex-wrap:wrap}
+@media(max-width:1050px){
+ #principiantes{display:block}
+ #basicRail{padding:13px 16px;margin-bottom:18px;border-radius:15px}
+ #basicList{display:none}
+ #basicSelect{display:block;width:100%;padding:5px 0}
+ #basicProgress{width:100%;margin:9px 0 6px}
+ #basicRail .row{margin:0}
+}
+@media(max-width:850px){
+ .bar{flex-wrap:wrap;height:auto;padding-top:10px}
+ .bar nav{order:3;width:100%;height:46px;margin:0}
+ body:not([data-level="avanzado"]) .bar{padding-bottom:10px}
+}
+@media(max-width:700px){
+ #inicio{margin-top:6px}
+ .levelGrid,.workbench{grid-template-columns:1fr;gap:16px}
+ .levelIntro p{font-size:15px}
+ .levelText{padding:18px 20px}
+ .levelText h2{font-size:23px}
+ .levelText p{margin-bottom:16px}
+ .cover canvas{height:144px}
+ #basicDemo canvas{height:190px}
+ #basicDemo .demoControls{padding:6px;gap:2px}
+ #basicDemo .demoControls button,#basicDemo .demoControls select{padding:7px 4px;font-size:13px;gap:3px}
+ #basicDemo .demoControls svg{width:15px}
+ .basicButtons button,.basicEnd button{padding:11px 9px;font-size:14px;gap:3px}
+ .basicEnd{gap:5px}
+ .basicCard{border-radius:16px}
+ #levelActions a,#levelActions button{padding:9px;font-size:13px;gap:4px}
+ #levelActions svg{display:none}
+ #basicVideo{font-size:13px}
+ #basicCases{gap:6px}
+ #basicCases button{padding:9px;font-size:13px}
+ #pieceQuiz{flex-direction:column;gap:12px;text-align:center;padding:14px}
+ #basicStatus h3{margin:6px 0}
+ .basicButtons{margin-top:10px}
+}
+@media(max-width:445px){
+ body[data-level=avanzado] .brand{width:100%;justify-content:center}
+ body[data-level=avanzado] #levelActions{width:100%;justify-content:center}
+ #levelActions a{padding:9px 6px}
+ .lessonHeading{gap:1px}
+ .basicEnd button{flex:auto}
+ #basicTeach li{padding-left:32px}
+ #basicDemo .demoControls svg{display:none}
+}
+@media(max-width:360px){
+ #basicDemo .demoControls button,#basicDemo .demoControls select{font-size:12px;padding:6px 2px}
+ #basicDemo .demoHeader{padding:10px 10px 0}
+ #basicDemo .demoCaption{font-size:12px}
+ .basicCard{padding:12px}
+}
