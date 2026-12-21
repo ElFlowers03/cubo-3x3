@@ -1,8 +1,5 @@
-.atlasHead,#filters,#levels,.batch h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.atlasHead{justify-content:space-between;gap:12px}
-#levels{background:#e4eafa;padding:4px;border-radius:12px}
-#levels button,#filters button{font-size:13px;padding:8px 12px}
-#levels [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 5px #18387916}
+#filters,.batch h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#filters button{font-size:13px;padding:8px 12px}
 #filters{margin:14px 0 8px}
 #filters button{border:1px solid var(--edge);background:white;border-radius:20px}
 #filters button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
@@ -38,16 +35,13 @@
 @media(max-width:530px){
  header .bar nav button{flex-direction:column;font-size:clamp(11px,3vw,13px)}
  #filters button{padding:6px 9px;font-size:12px}
- #levels{width:100%}
- #levels button{flex:1}
  #zoom{padding:16px}
 }
 @media print{
- body:has(#algoritmos:not([hidden])) header,#filters,#levels button[aria-pressed=false]{display:none}
+ body:has(#algoritmos:not([hidden])) header,#filters{display:none}
  .formula,.batch h2,.formulas h3{break-inside:avoid}
  .batch h2,.formulas h3{break-after:avoid}
  .formulas{grid-template-columns:repeat(2,1fr)}
 }
 
-#variants{margin-top:10px;font-size:13px}
 @media(max-width:630px){header .bar{justify-content:center}#levelActions{justify-content:center}}
