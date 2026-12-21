@@ -127,7 +127,7 @@ function switchPage(name){
  $('basicAtlas').textContent=basic?'Volver a la guía':'Algoritmos'
  if(name==='algoritmos')Atlas.open(basic)
  page=name
- const advanced=!basic&&['algoritmos','guia','practica','reloj'].includes(name)
+ const advanced=!basic&&['algoritmos','guia','estudio','practica','reloj'].includes(name)
  document.querySelector('nav').hidden=!advanced
  $('notation').hidden=!advanced
  $('levelActions').hidden=name==='inicio'
@@ -139,13 +139,15 @@ function switchPage(name){
   const selected=b.dataset.page===page
   $(b.dataset.page).hidden=!selected;b.classList.toggle('active',selected)
  }
+ if(page==='estudio')Study.render()
+ else Study.stop()
  if(page==='practica')renderCourse()
  else courseDemo.stop()
  window.scrollTo(0,0)
 }
 function route(){
  const hash=location.hash.slice(1)
- switchPage(hash==='avanzado'?'guia':['guia','practica','reloj','principiantes','algoritmos','algoritmos-principiantes'].includes(hash)?hash:'inicio')
+ switchPage(hash==='avanzado'?'guia':['guia','estudio','practica','reloj','principiantes','algoritmos','algoritmos-principiantes'].includes(hash)?hash:'inicio')
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.page==='guia'?'avanzado':b.dataset.page})
 window.addEventListener('hashchange',route)
