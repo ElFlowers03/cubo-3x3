@@ -21,9 +21,10 @@ const Diagrams=(()=>{
   const mask=s.map(t=>{
    const center=t.home.split(',').filter(x=>x!=='0').length===1
    let keep=false
-   if(l.stage===0)keep=show.has(t.home)||center
-   if(l.stage===1)keep=t.home===Guide.corner||t.home===Guide.edge||center
-   if(l.stage===2)keep=t.c==='U'&&(l.group===1||t.home.split(',').includes('0'))
+   if(l.basic)keep=center||(l.home?t.home===l.home:t.home.split(',')[1]==='1'&&(l.basic===6||l.basic===7||t.home.split(',').includes('0'))&&(l.basic!==4||t.c==='U'))
+   else if(l.stage===0)keep=show.has(t.home)||center
+   if(!l.basic&&l.stage===1)keep=l.piece?center||t.home===l.piece:t.home===Guide.corner||t.home===Guide.edge||center
+   if(!l.basic&&l.stage===2)keep=t.c==='U'&&(l.group===1||t.home.split(',').includes('0'))
    if(l.stage===3)keep=(tracking&&center)||(t.home.split(',')[1]==='1'&&(l.group===1||t.c==='U'||!t.home.split(',').includes('0')))
    return {...t,c:keep?t.c:'-'}
   })
@@ -52,6 +53,7 @@ const Diagrams=(()=>{
    }
    return make(194,150,out)
   }
+  if(l.basic>=4)return make(88,95,top(face)+label(44,93,"F"))
   if(l.stage>=2){
    let out=top(face,!(l.stage===2&&l.group===0))
    if(l.stage===3&&l.group===1){

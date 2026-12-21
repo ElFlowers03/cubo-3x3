@@ -10,12 +10,13 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="physical.css">
 <link rel="stylesheet" href="demo.css?v=5">
 <link rel="stylesheet" href="levels.css">
+<link rel="stylesheet" href="atlas.css">
 </head>
 <body>
 <header><div class="bar">
  <a class="brand" href="#inicio"><img src="cube.svg" alt="">Cube<span>Academy</span></a>
- <nav hidden><button data-page="guia"><i data-i="book"></i>Guía</button><button data-page="practica"><i data-i="target"></i>Práctica</button><button data-page="reloj"><i data-i="timer"></i>Cronómetro</button></nav>
- <div id="levelActions" hidden><button id="notation" class="outline"><i data-i="notation"></i>Notación</button><a href="#inicio" class="outline"><i data-i="layers"></i>Cambiar nivel</a></div>
+ <nav hidden><button data-page="guia"><i data-i="book"></i>Guía</button><button data-page="algoritmos"><i data-i="layers"></i>Algoritmos</button><button data-page="practica"><i data-i="target"></i>Práctica</button><button data-page="reloj"><i data-i="timer"></i>Cronómetro</button></nav>
+ <div id="levelActions" hidden><a id="basicAtlas" href="#algoritmos-principiantes" class="outline">Algoritmos</a><button id="notation" class="outline"><i data-i="notation"></i>Notación</button><a href="#inicio" class="outline"><i data-i="layers"></i>Cambiar nivel</a></div>
 </div></header>
 <main>
 <section id="inicio">
@@ -90,6 +91,13 @@
   </div>
   </details></div></div></div></dialog>
 </section>
+<section id="algoritmos" hidden>
+ <div class="atlasHead"><h1>Algoritmos</h1><div id="levels" role="group" aria-label="Nivel"><button>Principiantes</button><button>Avanzado</button></div></div>
+ <button class="outline" id="variants">Otras variantes</button><div id="filters" role="group" aria-label="Filtrar por etapa"></div>
+ <p class="atlasNote">Amarillo arriba · F al frente · Gris = cualquier color. Toca un caso para ampliarlo.</p>
+ <div id="sheet"></div>
+ <dialog id="zoom" aria-labelledby="zoomTitle"><div class="row"><h2 id="zoomTitle"></h2><button aria-label="Cerrar">×</button></div><div id="zoomBody"></div></dialog>
+</section>
 <section id="practica" hidden>
  <div class="row heading"><div><div class="eyebrow" id="round"></div><h1>Resolución guiada</h1></div><button class="outline" id="redo"><i data-i="restart"></i>Reiniciar</button></div>
  <div class="card course">
@@ -132,7 +140,7 @@
 <p>Una arista tiene dos colores. Una esquina tiene tres. Los cuadros grises pueden ser de cualquier color. Las franjas que rodean la vista superior son las filas de los lados.</p>
 <p>Observa la capa resaltada. Haz ese giro en tu cubo y pulsa «Hecho» para ver el siguiente. Puedes repetir la demostración sin cambiar tu progreso. Usa ← y → para retroceder y avanzar. Si retrocedes, deshaz también el giro en tu cubo.</p>
 <p>Las explicaciones de Cuby se abren por tema. Algunos ejemplos y secuencias son variantes de práctica.</p></dialog>
-<script src="cube.js"></script><script src="lessons.js"></script><script src="cases.js"></script><script src="diagrams.js"></script>
+<script src="cube.js"></script><script src="lessons.js"></script><script src="cases.js"></script><script src="diagrams.js?v=7"></script>
 <dialog id="resetCourse"><h2>¿Reiniciar la práctica?</h2><p>Volverás al inicio de esta mezcla. Necesitas el cubo resuelto para prepararla otra vez.</p><div class="row"><button id="keepPractice">Continuar</button><button id="startOver" class="primary">Reiniciar</button></div></dialog>
-<script src="practice.js"></script><script src="viewer.js"></script><script src="demo.js"></script><script src="app.js"></script><script src="beginner.js"></script><script src="timer.js?v=6"></script>
+<script src="practice.js"></script><script src="viewer.js"></script><script src="demo.js"></script><script src="app.js"></script><script src="beginner.js?v=7"></script><script src="atlas.js"></script><script src="timer.js?v=7"></script>
 </body></html>

@@ -261,7 +261,7 @@ const Beginner=(()=>{
   if(state.lesson===7){state.lesson=0;state.phase='look';state.example=state.index=0;persist();location.hash='inicio'}
   else go(state.lesson+1)
  }
- return {enter(name){
+ return {lessons,white,enter(name){
   demo.stop()
   if(name==='principiantes')render()
   if(name==='inicio'){

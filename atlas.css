@@ -1,0 +1,53 @@
+.atlasHead,#filters,#levels,.batch h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.atlasHead{justify-content:space-between;gap:12px}
+#levels{background:#e4eafa;padding:4px;border-radius:12px}
+#levels button,#filters button{font-size:13px;padding:8px 12px}
+#levels [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 5px #18387916}
+#filters{margin:14px 0 8px}
+#filters button{border:1px solid var(--edge);background:white;border-radius:20px}
+#filters button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.atlasNote{font-size:13px;color:var(--sub);line-height:1.5}
+.batch{--accent:#3055ca;margin-top:16px}
+.tone1{--accent:#007966}
+.tone2{--accent:#975403}
+.tone3{--accent:#7341ae}
+.batch h2{font-size:16px;color:var(--accent);margin:0 0 7px;border-left:4px solid;padding-left:9px}
+.batch small{font-size:12px;border:1px solid;border-radius:10px;padding:1px 6px}
+.formulas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:5px}
+.formulas h3{grid-column:1/-1;font-size:13px;margin:5px 0 0;color:var(--sub)}
+.formula{background:white;border:1px solid var(--edge);text-align:left;padding:6px 8px;gap:9px;justify-content:flex-start;min-width:0}
+.formula:hover{border-color:var(--accent)}
+.formula .diagram{width:62px;height:60px}
+.tone1 .diagram{width:106px}
+.formula b{display:block;font-size:12px;color:var(--accent);margin-bottom:4px}
+#algoritmos code{display:block;font:700 14px/1.38 Consolas,monospace;letter-spacing:-.3px;color:var(--ink)}
+#zoom .diagram{width:100%;height:clamp(125px,32vh,240px);margin:12px auto}
+#zoom code{background:var(--pale);font-size:19px;padding:12px;border-radius:10px;text-align:center}
+#zoom p{margin-top:12px;line-height:1.5}
+#zoom button{font-size:24px}
+#zoom h2{font-size:19px}
+@media(max-width:1040px){
+ .bar nav{gap:0;margin:0}
+ .bar nav button{padding-inline:6px;font-size:13px}
+}
+@media(max-width:1120px){
+ header .bar{height:auto;flex-wrap:wrap;padding:10px 0 0;gap:6px}
+ header .bar nav{order:4;width:100%;height:48px;display:grid;grid-template-columns:.65fr 1.15fr 1fr 1.25fr}
+ header .bar nav button{padding:2px 0;gap:2px}
+}
+@media(max-width:530px){
+ header .bar nav button{flex-direction:column;font-size:clamp(11px,3vw,13px)}
+ #filters button{padding:6px 9px;font-size:12px}
+ #levels{width:100%}
+ #levels button{flex:1}
+ #zoom{padding:16px}
+}
+@media print{
+ body:has(#algoritmos:not([hidden])) header,#filters,#levels button[aria-pressed=false]{display:none}
+ .formula,.batch h2,.formulas h3{break-inside:avoid}
+ .batch h2,.formulas h3{break-after:avoid}
+ .formulas{grid-template-columns:repeat(2,1fr)}
+}
+
+#variants{margin-top:10px;font-size:13px}
+@media(max-width:630px){header .bar{justify-content:center}#levelActions{justify-content:center}}

@@ -119,8 +119,15 @@ function switchPage(name){
   Timer.cancel()
  }
  if($('detail').open)$('detail').close()
+ if($('zoom').open)$('zoom').close()
+ const basic=name==='algoritmos-principiantes'
+ if(basic)name='algoritmos'
+ $('basicAtlas').hidden=!basic&&name!=='principiantes'
+ $('basicAtlas').href=basic?'#principiantes':'#algoritmos-principiantes'
+ $('basicAtlas').textContent=basic?'Volver a la guía':'Algoritmos'
+ if(name==='algoritmos')Atlas.open(basic)
  page=name
- const advanced=['guia','practica','reloj'].includes(name)
+ const advanced=!basic&&['algoritmos','guia','practica','reloj'].includes(name)
  document.querySelector('nav').hidden=!advanced
  $('notation').hidden=!advanced
  $('levelActions').hidden=name==='inicio'
@@ -138,7 +145,7 @@ function switchPage(name){
 }
 function route(){
  const hash=location.hash.slice(1)
- switchPage(hash==='avanzado'?'guia':['guia','practica','reloj','principiantes'].includes(hash)?hash:'inicio')
+ switchPage(hash==='avanzado'?'guia':['guia','practica','reloj','principiantes','algoritmos','algoritmos-principiantes'].includes(hash)?hash:'inicio')
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.page==='guia'?'avanzado':b.dataset.page})
 window.addEventListener('hashchange',route)
