@@ -21,7 +21,7 @@ const Study=(()=>{
   render()
  }
  function menu(){
-  return '<span class="eyebrow">FRIDRICH REDUCIDO</span><h1>Estudio</h1><p>Elige una etapa. Intenta recordar cada secuencia antes de verla y termina con un examen.</p>'+
+  return '<span class="eyebrow">FRIDRICH REDUCIDO</span><h1>Estudio</h1><p>Elige una etapa, practica los algoritmos giro a giro y termina con un examen.</p>'+
    (session?'<div class="resume card"><b>'+names[session.stage]+' · '+progress()+'</b>'+button('resume','Continuar','primary')+'</div>':'')+
    '<div class="studyGrid">'+sections.map((list,i)=>button('stage'+i,
     Diagrams.diagram(list[[6,0,2,4][i]])+'<span><strong>'+names[i]+'</strong>'+goals[i]+'<small>'+list.length+' casos</small></span>'+icon('right'),'card tone'+i)).join('')+'</div>'
@@ -41,9 +41,9 @@ const Study=(()=>{
  }
  function card(l){
   const {index,ids}=session
-  return '<h1>'+label(l)+'</h1><p>'+l.look+'</p><details id="solution"><summary>Ver algoritmo y probar los giros</summary>'+
+  return '<h1>'+label(l)+'</h1><p>'+l.look+'</p>'+
    '<code>'+formula(l)+'</code><p>'+l.tip+'</p><canvas aria-label="Cubo en tres dimensiones"></canvas>'+
-   '<div id="turnText" aria-live="polite"></div><div class="studyRow">'+button('prevTurn','Giro anterior')+button('nextTurn','Hacer giro','primary')+'</div></details>'+
+   '<div id="turnText" aria-live="polite"></div><div class="studyRow">'+button('prevTurn','Giro anterior')+button('nextTurn','Hacer giro','primary')+'</div>'+
    '<div class="studyRow">'+(index?button('prev','Ficha anterior'):'')+button('next',index+1===ids.length?'Iniciar examen':'Siguiente ficha','primary')+'</div>'
  }
  function exam(){
