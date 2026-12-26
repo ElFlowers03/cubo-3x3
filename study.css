@@ -47,3 +47,16 @@ header .bar nav{gap:clamp(2px,1vw,16px);margin:0}
  .studyRow button{flex:1;padding:12px 6px;font-size:14px}
  .studyPanel code{font-size:16px}
 }
+
+#estudio h2{font-size:20px;margin:20px 0 6px;color:var(--accent)}
+#estudio summary{cursor:pointer;font-weight:700;color:var(--accent);padding:16px 0}
+#studyMoves{display:flex;flex-wrap:wrap;gap:3px}
+#studyMoves span{padding:1px 5px;border-radius:5px}
+#studyMoves .activeMove{background:#153f9d;color:white}
+#turnText{min-height:2.8em;text-align:center;font-weight:600}
+#studyDone{margin-top:16px;padding:14px;border-radius:12px;background:var(--pale)}
+#studyDone p{margin:0}
+#estudio .studyRow .primary:first-child{margin-left:0}
+#estudio .studyRow button{white-space:normal}
+#estudio .studyBody>*{min-width:0}
+@media(max-width:740px){#estudio .studyRow button{min-width:86px}#estudio .studyRow{gap:6px}}
